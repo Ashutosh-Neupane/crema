@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-11-27 15:21:52.790395",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "claude_section",
+  "mcp_drafts_only",
+  "log_mcp",
+  "column_break_claude",
+  "claude_client",
+  "crema_url",
+  "local_section",
+  "local_key_roles"
+ ],
+ "fields": [
+  {
+   "fieldname": "claude_section",
+   "fieldtype": "Section Break",
+   "label": "Claude"
+  },
+  {
+   "default": "1",
+   "description": "Claude can create and edit drafts. Submitting, cancelling and deleting are refused for requests that come through MCP; people do those in Crema.",
+   "fieldname": "mcp_drafts_only",
+   "fieldtype": "Check",
+   "label": "Drafts only through Claude"
+  },
+  {
+   "default": "1",
+   "description": "One AI activity row per MCP tool call (user, tool, document, result).",
+   "fieldname": "log_mcp",
+   "fieldtype": "Check",
+   "label": "Log Claude's tool calls"
+  },
+  {
+   "fieldname": "column_break_claude",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "claude_client",
+   "fieldtype": "Link",
+   "label": "Claude OAuth client",
+   "options": "OAuth Client",
+   "read_only": 1
+  },
+  {
+   "description": "Where people open Crema. Links in refusals and in Claude's replies point here. Empty: the site URL.",
+   "fieldname": "crema_url",
+   "fieldtype": "Data",
+   "label": "Crema URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "local_section",
+   "fieldtype": "Section Break",
+   "label": "On this computer"
+  },
+  {
+   "description": "For Claude Code / Claude Desktop on one computer. System Managers always may.",
+   "fieldname": "local_key_roles",
+   "fieldtype": "Table MultiSelect",
+   "label": "Roles that may create their own API key",
+   "options": "Crema AI Role"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-27 15:21:52.790395",
+ "modified_by": "Administrator",
+ "module": "Crema AI",
+ "name": "Crema AI Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
