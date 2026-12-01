@@ -57,8 +57,10 @@ def write_log(call: dict, response):
 	params = call["params"]
 	args = params.get("arguments") or {}
 	result, message, structured = read_result(response)
-	doctype = args.get("doctype") if isinstance(args.get("doctype"), str) else None
-	name = args.get("name") or structured.get("name")
+	# call_method returns the method's value under "result": a crema.ai.tools.draft_* names the draft it made
+	inner = structured.get("result") if isinstance(structured.get("result"), dict) else {}
+	doctype = next((d for d in (args.get("doctype"), inner.get("doctype")) if isinstance(d, str) and d), None)
+	name = args.get("name") or structured.get("name") or inner.get("name")
 	frappe.get_doc(
 		{
 			"doctype": "Crema AI Log",
