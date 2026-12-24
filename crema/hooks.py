@@ -36,6 +36,8 @@ app_license = "mit"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/crema/css/crema.css"
 # app_include_js = "/assets/crema/js/crema.js"
+# Crema in front of Frappe on one server: Desk pages served at /app hand Forms, Lists and Reports back to Crema
+app_include_js = ["/assets/crema/js/crema_desk.js"]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/crema/css/crema.css"
