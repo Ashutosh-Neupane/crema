@@ -296,7 +296,13 @@ doc_events = {
 		# "Created / Updated via Claude" on the timeline
 		"after_insert": "crema.ai.guard.note_via_claude",
 		"on_update": "crema.ai.guard.note_via_claude",
-	}
+	},
+	# ⌘K's open-by-ID map follows naming changes
+	"DocType": {"on_update": "crema.api.search.clear_cache"},
+	"Property Setter": {
+		"on_update": "crema.api.search.clear_cache",
+		"on_trash": "crema.api.search.clear_cache",
+	},
 }
 
 # AI activity: one Crema AI Log row per MCP tool call
