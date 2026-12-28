@@ -53,3 +53,6 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# local bench defaults for scripts/sync-bench.sh
+.bench.env
