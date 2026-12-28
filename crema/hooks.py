@@ -300,5 +300,5 @@ doc_events = {
 }
 
 # AI activity: one Crema AI Log row per MCP tool call
-before_request = ["crema.ai.activity.before_request"]
-after_request = ["crema.ai.activity.after_request"]
+before_request = ["crema.ai.activity.before_request", "crema.desk_redirect.before_request"]
+after_request = ["crema.ai.activity.after_request", "crema.desk_redirect.after_request"]
