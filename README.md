@@ -78,7 +78,8 @@ scripts/sync-bench.sh noreload   # copy only
 ## Tests
 
 `bench --site <site> run-tests --app crema` (the site needs `allow_tests`). Modules:
-`crema.crema_home.test_home` (the home's learning), `crema.ai.test_tools` (tools on seeded data, permissions),
+`crema.crema_home.test_home` (the home's learning), `crema.crema_home.test_search` (opening a document by its ID),
+`crema.ai.test_tools` (tools on seeded data, permissions),
 `crema.ai.test_ai` (Connect Claude, guard), `crema.crema_ai.test_desk_redirect` (Frappe's /desk → Crema).
 Crema's end-to-end suites `e2e/p2.ai.mcp.mjs` (MCP with a Claude token) and `e2e/oneserver.mjs` (nginx) exercise the
 app from the browser.
